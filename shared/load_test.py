@@ -15,6 +15,7 @@ import argparse
 import asyncio
 import json
 import os
+import shutil
 import statistics
 import sys
 import time
@@ -505,6 +506,11 @@ async def main():
     }
 
     agg_file = os.path.join(args.output_dir, f"metrics_{args.version}.json")
+    
+    # Remove directory if it exists (can happen from previous runs)
+    if os.path.isdir(agg_file):
+        shutil.rmtree(agg_file)
+    
     with open(agg_file, "w") as f:
         json.dump(aggregated, f, indent=2)
     print(f"\n✓ Saved aggregated metrics to {agg_file}")
