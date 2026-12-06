@@ -48,7 +48,7 @@ class LoadTestRunner:
         self,
         base_url: str = "http://localhost:8000",
         target_rps: int = 100,
-        warmup_seconds: int = 30,
+        warmup_seconds: int = 10,
         duration_seconds: int = 60,
         cooldown_seconds: int = 10,
     ):
